@@ -10,7 +10,57 @@
 <atom:link href="https://gabrielsanchezpascual.com/index.xml" rel="self" type="application/rss+xml"/>
 <description>Portfolio profesional de Gabriel Sánchez Pascual. Proyectos de Machine Learning, Ciencia de Datos e Inteligencia Artificial.</description>
 <generator>quarto-1.10.18</generator>
-<lastBuildDate>Fri, 23 Oct 2026 22:00:00 GMT</lastBuildDate>
+<lastBuildDate>Tue, 01 Dec 2026 23:00:00 GMT</lastBuildDate>
+<item>
+  <title>Detección de objetos en tiempo real en el navegador con WebGPU</title>
+  <link>https://gabrielsanchezpascual.com/posts/03-YOLO-detection-app/yolo-webcam-app.html</link>
+  <description><![CDATA[ 
+
+
+
+
+
+
+<section id="probar-la-aplicación-en-vivo" class="level2">
+<h2 class="anchored" data-anchor-id="probar-la-aplicación-en-vivo">🚀 Probar la aplicación en vivo</h2>
+<p>👉 <strong><a href="https://yolo-webcam-app.vercel.app/">Abrir la webapp en Vercel</a></strong> <em>(recomendado abrir en un navegador compatible con WebGPU o con permisos de cámara HTTPS)</em></p>
+<hr>
+</section>
+<section id="por-qué-hacerlo-100-en-el-cliente" class="level2">
+<h2 class="anchored" data-anchor-id="por-qué-hacerlo-100-en-el-cliente">💡 ¿Por qué hacerlo 100 % en el cliente?</h2>
+<p>En lugar de enviar fotogramas de vídeo a un servidor externo, esta aplicación ejecuta la inferencia directamente en el dispositivo del usuario:</p>
+<ul>
+<li><strong>Privacidad y baja latencia:</strong> el flujo de vídeo de la cámara nunca sale del navegador.</li>
+<li><strong>Sin costes de servidor:</strong> al ser una aplicación estática desplegada en Vercel, no requiere GPUs en la nube ni APIs de pago.</li>
+<li><strong>Aceleración WebGPU con respaldo:</strong> aprovecha la GPU del navegador cuando está disponible y mantiene el control de FPS y umbral de confianza en tiempo real.</li>
+</ul>
+<hr>
+</section>
+<section id="arquitectura-y-retos-técnicos" class="level2">
+<h2 class="anchored" data-anchor-id="arquitectura-y-retos-técnicos">🛠️ Arquitectura y retos técnicos</h2>
+<p>El proyecto está construido con <strong>Vite</strong> y <strong><code>@huggingface/transformers</code></strong>, combinando un elemento <code>&lt;video&gt;</code> para la captura y un <code>&lt;canvas&gt;</code> superpuesto para dibujar las cajas delimitadoras y etiquetas:</p>
+<ol type="1">
+<li><strong>Evitar bloqueos de interfaz:</strong> la inferencia se ejecuta sin solaparse mediante un control de estado (<code>isInferring</code>) mientras el <code>canvas</code> redibuja con fluidez.</li>
+<li><strong>Optimización de memoria y rendimiento:</strong> limitar la resolución de captura y espaciar el bucle resulta clave, especialmente en dispositivos móviles con menos memoria o drivers gráficos más estrictos.</li>
+<li><strong>Despliegue con HTTPS:</strong> los navegadores exigen contexto seguro (<code>HTTPS</code>) para acceder a la cámara, lo que encaja de forma natural con Vercel y GitHub.</li>
+</ol>
+<hr>
+</section>
+<section id="código-y-documentación" class="level2">
+<h2 class="anchored" data-anchor-id="código-y-documentación">📂 Código y documentación</h2>
+<p>Puedes revisar el código fuente y la configuración completa en el repositorio de GitHub: <a href="https://github.com/gabriel-sanchez-data/yolo-webcam-app">github.com/gabriel-sanchez-data/yolo-webcam-app</a></p>
+
+
+</section>
+
+ ]]></description>
+  <category>Computer Vision</category>
+  <category>WebGPU</category>
+  <category>JavaScript</category>
+  <guid>https://gabrielsanchezpascual.com/posts/03-YOLO-detection-app/yolo-webcam-app.html</guid>
+  <pubDate>Tue, 01 Dec 2026 23:00:00 GMT</pubDate>
+  <media:content url="https://gabrielsanchezpascual.com/posts/03-YOLO-detection-app/yolo.png" medium="image" type="image/png" height="54" width="144"/>
+</item>
 <item>
   <title>Predicción de Fuga de Clientes (Customer Churn) en Teleco</title>
   <dc:creator>Gabriel Sánchez</dc:creator>
