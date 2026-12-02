@@ -16,5 +16,8 @@
   },
   "posts/02-teleco-churn/telco_churn.ipynb": {
     "telco_churn.html": "e55acbe4"
+  },
+  "posts/03-YOLO-detection-app/yolo-webcam-app.md": {
+    "yolo-webcam-app.html": "843bdd88"
   }
 }
